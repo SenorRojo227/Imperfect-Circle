@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgxbvl1jk3mq"]
+
+[ext_resource type="Script" uid="uid://ctdqhmeg0pl7b" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://c4j2rfpf2kuuf" path="res://Assets/Imperfect Circle.png" id="2_6t5aa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vgqql"]
+radius = 12.0
+
+[node name="Player" type="CharacterBody2D"]
+texture_filter = 3
+collision_mask = 2
+script = ExtResource("1_cvnsp")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_6t5aa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 0)
+shape = SubResource("CircleShape2D_vgqql")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)
